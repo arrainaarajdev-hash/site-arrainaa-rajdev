@@ -1,0 +1,37 @@
+{
+  "id": "leo_says",
+  "name": "Leo Says",
+  "type": "SharedSlice",
+  "variations": [
+    {
+      "description": "Default",
+      "docURL": "",
+      "id": "default",
+      "imageUrl": "",
+      "name": "Default",
+      "primary": {
+        "quote": {
+          "config": {
+            "label": "Leo's wisdom",
+            "multi": "paragraph,em,strong"
+          },
+          "type": "StructuredText"
+        },
+        "mood": {
+          "config": {
+            "default_value": "wise",
+            "label": "Leo's mood",
+            "options": [
+              "sleepy",
+              "sassy",
+              "hungry",
+              "wise"
+            ]
+          },
+          "type": "Select"
+        }
+      },
+      "version": ""
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "id": "post_grid",
+  "name": "Post Grid",
+  "type": "SharedSlice",
+  "variations": [
+    {
+      "description": "Default",
+      "docURL": "",
+      "id": "default",
+      "imageUrl": "",
+      "name": "Default",
+      "primary": {
+        "heading": {
+          "config": {
+            "label": "Heading",
+            "single": "heading2"
+          },
+          "type": "StructuredText"
+        },
+        "pillar": {
+          "config": {
+            "customtypes": [
+              "pillar"
+            ],
+            "label": "Only show this pillar (optional)",
+            "select": "document"
+          },
+          "type": "Link"
+        },
+        "limit": {
+          "config": {
+            "label": "Number of posts (default 6)"
+          },
+          "type": "Number"
+        },
+        "featured_only": {
+          "config": {
+            "label": "Featured posts only"
+          },
+          "type": "Boolean"
+        }
+      },
+      "version": ""
+    }
+  ]
+}

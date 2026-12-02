@@ -1,0 +1,21 @@
+{
+  "repositoryName": "site-arrainaa-rajdev",
+  "routes": [
+    {
+      "type": "blog_post",
+      "path": "/blog/:uid"
+    },
+    {
+      "type": "homepage",
+      "path": "/"
+    },
+    {
+      "type": "page",
+      "path": "/:uid"
+    },
+    {
+      "type": "pillar",
+      "path": "/pillars/:uid"
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "id": "bold_moves",
+  "name": "Bold Moves",
+  "type": "SharedSlice",
+  "variations": [
+    {
+      "description": "Default",
+      "docURL": "",
+      "id": "default",
+      "imageUrl": "",
+      "name": "Default",
+      "primary": {
+        "heading": {
+          "config": {
+            "label": "Heading",
+            "single": "heading2"
+          },
+          "type": "StructuredText"
+        },
+        "intro": {
+          "config": {
+            "label": "Intro",
+            "multi": "paragraph,strong,em"
+          },
+          "type": "StructuredText"
+        },
+        "moves": {
+          "config": {
+            "fields": {
+              "move": {
+                "config": {
+                  "label": "Move"
+                },
+                "type": "Text"
+              },
+              "status": {
+                "config": {
+                  "label": "Status",
+                  "options": [
+                    "done",
+                    "next"
+                  ]
+                },
+                "type": "Select"
+              },
+              "when": {
+                "config": {
+                  "label": "When"
+                },
+                "type": "Text"
+              },
+              "story": {
+                "config": {
+                  "label": "Story",
+                  "multi": "paragraph,strong,em,hyperlink"
+                },
+                "type": "StructuredText"
+              }
+            },
+            "label": "Moves"
+          },
+          "type": "Group"
+        }
+      },
+      "version": ""
+    }
+  ]
+}

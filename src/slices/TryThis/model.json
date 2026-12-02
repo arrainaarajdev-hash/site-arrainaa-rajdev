@@ -1,0 +1,30 @@
+{
+  "id": "try_this",
+  "name": "Try This",
+  "type": "SharedSlice",
+  "variations": [
+    {
+      "description": "Default",
+      "docURL": "",
+      "id": "default",
+      "imageUrl": "",
+      "name": "Default",
+      "primary": {
+        "title": {
+          "config": {
+            "label": "Title"
+          },
+          "type": "Text"
+        },
+        "action": {
+          "config": {
+            "label": "Action",
+            "multi": "paragraph,strong,em,hyperlink,list-item,o-list-item"
+          },
+          "type": "StructuredText"
+        }
+      },
+      "version": ""
+    }
+  ]
+}

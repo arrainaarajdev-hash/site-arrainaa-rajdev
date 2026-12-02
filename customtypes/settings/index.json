@@ -1,0 +1,58 @@
+{
+  "format": "custom",
+  "id": "settings",
+  "json": {
+    "Main": {
+      "site_title": {
+        "config": {
+          "label": "Site title"
+        },
+        "type": "Text"
+      },
+      "tagline": {
+        "config": {
+          "label": "Tagline"
+        },
+        "type": "Text"
+      },
+      "navigation": {
+        "config": {
+          "fields": {
+            "label": {
+              "config": {
+                "label": "Label"
+              },
+              "type": "Text"
+            },
+            "link": {
+              "config": {
+                "allowTargetBlank": true,
+                "allowText": true,
+                "label": "Link"
+              },
+              "type": "Link"
+            }
+          },
+          "label": "Navigation"
+        },
+        "type": "Group"
+      },
+      "footer_text": {
+        "config": {
+          "label": "Footer text",
+          "multi": "paragraph,strong,em,hyperlink"
+        },
+        "type": "StructuredText"
+      },
+      "mantra": {
+        "config": {
+          "label": "Mantra"
+        },
+        "type": "Text"
+      }
+    }
+  },
+  "label": "Settings",
+  "repeatable": false,
+  "status": true
+}
