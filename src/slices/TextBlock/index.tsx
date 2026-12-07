@@ -1,26 +1,20 @@
 import { FC } from "react";
 import { Content } from "@prismicio/client";
 import { SliceComponentProps } from "@prismicio/react";
+import { RichText } from "@/components/RichText";
 
-/**
- * Props for `TextBlock`.
- */
 export type TextBlockProps = SliceComponentProps<Content.TextBlockSlice>;
 
-/**
- * Component for "Text Block" Slices.
- */
 const TextBlock: FC<TextBlockProps> = ({ slice }) => {
-	return (
-		<section
-			data-slice-type={slice.slice_type}
-			data-slice-variation={slice.variation}
-		>
-			Placeholder component for {slice.slice_type} (variation: {slice.variation}) slices.
-			<br />
-			<strong>You can edit this slice directly in your code editor.</strong>
-		</section>
-	)
+  return (
+    <section
+      data-slice-type={slice.slice_type}
+      data-slice-variation={slice.variation}
+      className="mx-auto mt-14 max-w-3xl px-4 md:px-6"
+    >
+      <RichText field={slice.primary.content} />
+    </section>
+  );
 };
 
-export default TextBlock
+export default TextBlock;
