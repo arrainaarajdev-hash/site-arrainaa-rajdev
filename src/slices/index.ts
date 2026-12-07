@@ -2,6 +2,7 @@
 
 import BudgetBreakdown from "./BudgetBreakdown";
 import CallToAction from "./CallToAction";
+import CurrencyConverter from "./CurrencyConverter";
 import DestinationGrid from "./DestinationGrid";
 import Faq from "./Faq";
 import GuideGrid from "./GuideGrid";
@@ -16,6 +17,7 @@ import TripFinder from "./TripFinder";
 export const components = {
 	budget_breakdown: BudgetBreakdown,
 	call_to_action: CallToAction,
+	currency_converter: CurrencyConverter,
 	destination_grid: DestinationGrid,
 	faq: Faq,
 	guide_grid: GuideGrid,

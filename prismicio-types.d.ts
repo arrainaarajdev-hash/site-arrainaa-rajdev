@@ -46,7 +46,7 @@ type ContentRelationshipFieldWithData<
 		>
 }[Exclude<TCustomType[number], string>["id"]];
 
-type DestinationDocumentDataSlicesSlice = TextBlockSlice | RouteSlice | BudgetBreakdownSlice | SafetyChecklistSlice | HostelPicksSlice | TipBoxSlice | FaqSlice | CallToActionSlice
+type DestinationDocumentDataSlicesSlice = TextBlockSlice | RouteSlice | BudgetBreakdownSlice | SafetyChecklistSlice | HostelPicksSlice | TipBoxSlice | FaqSlice | CallToActionSlice | CurrencyConverterSlice
 
 /**
  * Item in *Destination → Month by month*
@@ -252,7 +252,7 @@ interface DestinationDocumentData {
  */
 export type DestinationDocument<Lang extends string = string> = prismic.PrismicDocumentWithUID<Simplify<DestinationDocumentData>, "destination", Lang>;
 
-type GuideDocumentDataSlicesSlice = TextBlockSlice | TipBoxSlice | SafetyChecklistSlice | BudgetBreakdownSlice | FaqSlice | HostelPicksSlice | DestinationGridSlice | CallToActionSlice
+type GuideDocumentDataSlicesSlice = TextBlockSlice | TipBoxSlice | SafetyChecklistSlice | BudgetBreakdownSlice | FaqSlice | HostelPicksSlice | DestinationGridSlice | CallToActionSlice | CurrencyConverterSlice
 
 /**
  * Content for Guide documents
@@ -368,7 +368,7 @@ interface GuideDocumentData {
  */
 export type GuideDocument<Lang extends string = string> = prismic.PrismicDocumentWithUID<Simplify<GuideDocumentData>, "guide", Lang>;
 
-type HomepageDocumentDataSlicesSlice = HeroSlice | TextBlockSlice | CallToActionSlice | TripFinderSlice | DestinationGridSlice | GuideGridSlice | TipBoxSlice | FaqSlice | HostelPicksSlice
+type HomepageDocumentDataSlicesSlice = HeroSlice | TextBlockSlice | CallToActionSlice | TripFinderSlice | DestinationGridSlice | GuideGridSlice | TipBoxSlice | FaqSlice | HostelPicksSlice | CurrencyConverterSlice
 
 /**
  * Content for Homepage documents
@@ -555,7 +555,7 @@ interface HostelDocumentData {
  */
 export type HostelDocument<Lang extends string = string> = prismic.PrismicDocumentWithUID<Simplify<HostelDocumentData>, "hostel", Lang>;
 
-type PageDocumentDataSlicesSlice = HeroSlice | TextBlockSlice | CallToActionSlice | TripFinderSlice | DestinationGridSlice | GuideGridSlice | TipBoxSlice | FaqSlice | SafetyChecklistSlice | BudgetBreakdownSlice | HostelPicksSlice
+type PageDocumentDataSlicesSlice = HeroSlice | TextBlockSlice | CallToActionSlice | TripFinderSlice | DestinationGridSlice | GuideGridSlice | TipBoxSlice | FaqSlice | SafetyChecklistSlice | BudgetBreakdownSlice | HostelPicksSlice | CurrencyConverterSlice
 
 /**
  * Content for Page documents
@@ -979,6 +979,100 @@ type CallToActionSliceVariation = CallToActionSliceDefault
  * - **Documentation**: https://prismic.io/docs/slices
  */
 export type CallToActionSlice = prismic.SharedSlice<"call_to_action", CallToActionSliceVariation>;
+
+/**
+ * Item in *Currency Converter → Default → Primary → Price examples (in euros)*
+ */
+export interface CurrencyConverterSliceDefaultPrimaryExamplesItem {
+	/**
+	 * What it is (e.g. Street food meal) field in *Currency Converter → Default → Primary → Price examples (in euros)*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: currency_converter.default.primary.examples[].label
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	label: prismic.KeyTextField;
+	
+	/**
+	 * Price in euros field in *Currency Converter → Default → Primary → Price examples (in euros)*
+	 *
+	 * - **Field Type**: Number
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: currency_converter.default.primary.examples[].euros
+	 * - **Documentation**: https://prismic.io/docs/fields/number
+	 */
+	euros: prismic.NumberField;
+}
+
+/**
+ * Primary content in *Currency Converter → Default → Primary*
+ */
+export interface CurrencyConverterSliceDefaultPrimary {
+	/**
+	 * Heading field in *Currency Converter → Default → Primary*
+	 *
+	 * - **Field Type**: Rich Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: currency_converter.default.primary.heading
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
+	 */
+	heading: prismic.RichTextField;
+	
+	/**
+	 * Intro field in *Currency Converter → Default → Primary*
+	 *
+	 * - **Field Type**: Rich Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: currency_converter.default.primary.intro
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
+	 */
+	intro: prismic.RichTextField;
+	
+	/**
+	 * Default local currency field in *Currency Converter → Default → Primary*
+	 *
+	 * - **Field Type**: Select
+	 * - **Placeholder**: *None*
+	 * - **Default Value**: THB
+	 * - **API ID Path**: currency_converter.default.primary.default_currency
+	 * - **Documentation**: https://prismic.io/docs/fields/select
+	 */
+	default_currency: prismic.SelectField<"THB" | "VND" | "IDR", "filled">;
+	
+	/**
+	 * Price examples (in euros) field in *Currency Converter → Default → Primary*
+	 *
+	 * - **Field Type**: Group
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: currency_converter.default.primary.examples[]
+	 * - **Documentation**: https://prismic.io/docs/fields/repeatable-group
+	 */
+	examples: prismic.GroupField<Simplify<CurrencyConverterSliceDefaultPrimaryExamplesItem>>;
+}
+
+/**
+ * Default variation for Currency Converter Slice
+ *
+ * - **API ID**: `default`
+ * - **Description**: Default
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type CurrencyConverterSliceDefault = prismic.SharedSliceVariation<"default", Simplify<CurrencyConverterSliceDefaultPrimary>, never>;
+
+/**
+ * Slice variation for *Currency Converter*
+ */
+type CurrencyConverterSliceVariation = CurrencyConverterSliceDefault
+
+/**
+ * Currency Converter Shared Slice
+ *
+ * - **API ID**: `currency_converter`
+ * - **Description**: *None*
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type CurrencyConverterSlice = prismic.SharedSlice<"currency_converter", CurrencyConverterSliceVariation>;
 
 /**
  * Primary content in *Destination Grid → Default → Primary*
@@ -1632,6 +1726,11 @@ declare module "@prismicio/client" {
 			CallToActionSliceDefaultPrimary,
 			CallToActionSliceVariation,
 			CallToActionSliceDefault,
+			CurrencyConverterSlice,
+			CurrencyConverterSliceDefaultPrimaryExamplesItem,
+			CurrencyConverterSliceDefaultPrimary,
+			CurrencyConverterSliceVariation,
+			CurrencyConverterSliceDefault,
 			DestinationGridSlice,
 			DestinationGridSliceDefaultPrimary,
 			DestinationGridSliceVariation,

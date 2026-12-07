@@ -44,6 +44,9 @@
             },
             "hostel_picks": {
               "type": "SharedSlice"
+            },
+            "currency_converter": {
+              "type": "SharedSlice"
             }
           }
         },

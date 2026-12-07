@@ -35,6 +35,9 @@
             },
             "call_to_action": {
               "type": "SharedSlice"
+            },
+            "currency_converter": {
+              "type": "SharedSlice"
             }
           }
         },

@@ -1,0 +1,63 @@
+{
+  "id": "currency_converter",
+  "name": "Currency Converter",
+  "type": "SharedSlice",
+  "variations": [
+    {
+      "description": "Default",
+      "docURL": "",
+      "id": "default",
+      "imageUrl": "",
+      "name": "Default",
+      "primary": {
+        "heading": {
+          "config": {
+            "label": "Heading",
+            "single": "heading2"
+          },
+          "type": "StructuredText"
+        },
+        "intro": {
+          "config": {
+            "label": "Intro",
+            "multi": "paragraph,strong,em"
+          },
+          "type": "StructuredText"
+        },
+        "default_currency": {
+          "config": {
+            "default_value": "THB",
+            "label": "Default local currency",
+            "options": [
+              "THB",
+              "VND",
+              "IDR"
+            ]
+          },
+          "type": "Select"
+        },
+        "examples": {
+          "config": {
+            "fields": {
+              "label": {
+                "config": {
+                  "label": "What it is (e.g. Street food meal)"
+                },
+                "type": "Text"
+              },
+              "euros": {
+                "config": {
+                  "label": "Price in euros"
+                },
+                "type": "Number"
+              }
+            },
+            "label": "Price examples (in euros)"
+          },
+          "type": "Group"
+        }
+      },
+      "version": ""
+    }
+  ]
+}
