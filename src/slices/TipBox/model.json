@@ -1,6 +1,6 @@
 {
-  "id": "leo_says",
-  "name": "Leo Says",
+  "id": "tip_box",
+  "name": "Tip Box",
   "type": "SharedSlice",
   "variations": [
     {
@@ -10,22 +10,26 @@
       "imageUrl": "",
       "name": "Default",
       "primary": {
-        "quote": {
+        "title": {
           "config": {
-            "label": "Leo's wisdom",
-            "multi": "paragraph,em,strong"
+            "label": "Title"
+          },
+          "type": "Text"
+        },
+        "content": {
+          "config": {
+            "label": "Content",
+            "multi": "paragraph,strong,em,hyperlink,list-item"
           },
           "type": "StructuredText"
         },
-        "mood": {
+        "style": {
           "config": {
-            "default_value": "wise",
-            "label": "Leo's mood",
+            "default_value": "tip",
+            "label": "Style",
             "options": [
-              "sleepy",
-              "sassy",
-              "hungry",
-              "wise"
+              "tip",
+              "warning"
             ]
           },
           "type": "Select"

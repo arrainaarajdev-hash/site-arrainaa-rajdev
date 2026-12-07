@@ -1,0 +1,182 @@
+{
+  "format": "page",
+  "id": "destination",
+  "json": {
+    "Main": {
+      "uid": {
+        "config": {
+          "label": "UID"
+        },
+        "type": "UID"
+      },
+      "slices": {
+        "config": {
+          "choices": {
+            "text_block": {
+              "type": "SharedSlice"
+            },
+            "route": {
+              "type": "SharedSlice"
+            },
+            "budget_breakdown": {
+              "type": "SharedSlice"
+            },
+            "safety_checklist": {
+              "type": "SharedSlice"
+            },
+            "hostel_picks": {
+              "type": "SharedSlice"
+            },
+            "tip_box": {
+              "type": "SharedSlice"
+            },
+            "faq": {
+              "type": "SharedSlice"
+            },
+            "call_to_action": {
+              "type": "SharedSlice"
+            }
+          }
+        },
+        "fieldset": "Slice Zone",
+        "type": "Slices"
+      },
+      "name": {
+        "config": {
+          "label": "Country name",
+          "single": "heading1"
+        },
+        "type": "StructuredText"
+      },
+      "flag": {
+        "config": {
+          "label": "Flag emoji"
+        },
+        "type": "Text"
+      },
+      "summary": {
+        "config": {
+          "label": "One-line summary"
+        },
+        "type": "Text"
+      },
+      "budget_shoestring": {
+        "config": {
+          "label": "Shoestring budget (EUR per day)"
+        },
+        "type": "Number"
+      },
+      "budget_comfortable": {
+        "config": {
+          "label": "Comfortable budget (EUR per day)"
+        },
+        "type": "Number"
+      },
+      "safety_level": {
+        "config": {
+          "default_value": "safe",
+          "label": "Safety level for solo travellers",
+          "options": [
+            "very-safe",
+            "safe",
+            "take-care"
+          ]
+        },
+        "type": "Select"
+      },
+      "social_score": {
+        "config": {
+          "label": "Ease of meeting people (1-5)"
+        },
+        "type": "Number"
+      },
+      "visa_note": {
+        "config": {
+          "label": "Visa note"
+        },
+        "type": "Text"
+      },
+      "emergency_number": {
+        "config": {
+          "label": "Emergency number(s)"
+        },
+        "type": "Text"
+      },
+      "seasons": {
+        "config": {
+          "fields": {
+            "month": {
+              "config": {
+                "label": "Month",
+                "options": [
+                  "jan",
+                  "feb",
+                  "mar",
+                  "apr",
+                  "may",
+                  "jun",
+                  "jul",
+                  "aug",
+                  "sep",
+                  "oct",
+                  "nov",
+                  "dec"
+                ]
+              },
+              "type": "Select"
+            },
+            "rating": {
+              "config": {
+                "label": "Rating",
+                "options": [
+                  "great",
+                  "good",
+                  "avoid"
+                ]
+              },
+              "type": "Select"
+            },
+            "note": {
+              "config": {
+                "label": "Note"
+              },
+              "type": "Text"
+            }
+          },
+          "label": "Month by month"
+        },
+        "type": "Group"
+      }
+    },
+    "SEO & Metadata": {
+      "meta_title": {
+        "config": {
+          "label": "Meta Title",
+          "placeholder": "A title of the page used for social media and search engines"
+        },
+        "type": "Text"
+      },
+      "meta_description": {
+        "config": {
+          "label": "Meta Description",
+          "placeholder": "A brief summary of the page"
+        },
+        "type": "Text"
+      },
+      "meta_image": {
+        "config": {
+          "constraint": {
+            "height": 1260,
+            "width": 2400
+          },
+          "label": "Meta Image",
+          "thumbnails": []
+        },
+        "type": "Image"
+      }
+    }
+  },
+  "label": "Destination",
+  "repeatable": true,
+  "status": true
+}

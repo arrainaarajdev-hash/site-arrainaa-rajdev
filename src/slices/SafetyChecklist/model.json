@@ -1,0 +1,44 @@
+{
+  "id": "safety_checklist",
+  "name": "Safety Checklist",
+  "type": "SharedSlice",
+  "variations": [
+    {
+      "description": "Default",
+      "docURL": "",
+      "id": "default",
+      "imageUrl": "",
+      "name": "Default",
+      "primary": {
+        "heading": {
+          "config": {
+            "label": "Heading",
+            "single": "heading2"
+          },
+          "type": "StructuredText"
+        },
+        "tips": {
+          "config": {
+            "fields": {
+              "tip": {
+                "config": {
+                  "label": "Tip"
+                },
+                "type": "Text"
+              },
+              "detail": {
+                "config": {
+                  "label": "Detail"
+                },
+                "type": "Text"
+              }
+            },
+            "label": "Tips"
+          },
+          "type": "Group"
+        }
+      },
+      "version": ""
+    }
+  ]
+}

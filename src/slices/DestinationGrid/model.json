@@ -1,6 +1,6 @@
 {
-  "id": "pull_quote",
-  "name": "Pull Quote",
+  "id": "destination_grid",
+  "name": "Destination Grid",
   "type": "SharedSlice",
   "variations": [
     {
@@ -10,18 +10,19 @@
       "imageUrl": "",
       "name": "Default",
       "primary": {
-        "quote": {
+        "heading": {
           "config": {
-            "label": "Quote",
-            "multi": "paragraph,em,strong"
+            "label": "Heading",
+            "single": "heading2"
           },
           "type": "StructuredText"
         },
-        "attribution": {
+        "intro": {
           "config": {
-            "label": "Attribution"
+            "label": "Intro",
+            "multi": "paragraph,strong,em"
           },
-          "type": "Text"
+          "type": "StructuredText"
         }
       },
       "version": ""

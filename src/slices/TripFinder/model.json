@@ -1,6 +1,6 @@
 {
-  "id": "try_this",
-  "name": "Try This",
+  "id": "trip_finder",
+  "name": "Trip Finder",
   "type": "SharedSlice",
   "variations": [
     {
@@ -10,16 +10,17 @@
       "imageUrl": "",
       "name": "Default",
       "primary": {
-        "title": {
+        "heading": {
           "config": {
-            "label": "Title"
+            "label": "Heading",
+            "single": "heading2"
           },
-          "type": "Text"
+          "type": "StructuredText"
         },
-        "action": {
+        "intro": {
           "config": {
-            "label": "Action",
-            "multi": "paragraph,strong,em,hyperlink,list-item,o-list-item"
+            "label": "Intro",
+            "multi": "paragraph,strong,em"
           },
           "type": "StructuredText"
         }

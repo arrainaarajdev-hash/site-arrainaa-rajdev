@@ -46,126 +46,195 @@ type ContentRelationshipFieldWithData<
 		>
 }[Exclude<TCustomType[number], string>["id"]];
 
-type BlogPostDocumentDataSlicesSlice = TextBlockSlice | TryThisSlice | PullQuoteSlice | LeoSaysSlice | CallToActionSlice | BoldMovesSlice
+type DestinationDocumentDataSlicesSlice = TextBlockSlice | RouteSlice | BudgetBreakdownSlice | SafetyChecklistSlice | HostelPicksSlice | TipBoxSlice | FaqSlice | CallToActionSlice
 
 /**
- * Content for Blog Post documents
+ * Item in *Destination → Month by month*
  */
-interface BlogPostDocumentData {
+export interface DestinationDocumentDataSeasonsItem {
 	/**
-	 * Slice Zone field in *Blog Post*
+	 * Month field in *Destination → Month by month*
+	 *
+	 * - **Field Type**: Select
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: destination.seasons[].month
+	 * - **Documentation**: https://prismic.io/docs/fields/select
+	 */
+	month: prismic.SelectField<"jan" | "feb" | "mar" | "apr" | "may" | "jun" | "jul" | "aug" | "sep" | "oct" | "nov" | "dec">;
+	
+	/**
+	 * Rating field in *Destination → Month by month*
+	 *
+	 * - **Field Type**: Select
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: destination.seasons[].rating
+	 * - **Documentation**: https://prismic.io/docs/fields/select
+	 */
+	rating: prismic.SelectField<"great" | "good" | "avoid">;
+	
+	/**
+	 * Note field in *Destination → Month by month*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: destination.seasons[].note
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	note: prismic.KeyTextField;
+}
+
+/**
+ * Content for Destination documents
+ */
+interface DestinationDocumentData {
+	/**
+	 * Slice Zone field in *Destination*
 	 *
 	 * - **Field Type**: Slice Zone
 	 * - **Placeholder**: *None*
-	 * - **API ID Path**: blog_post.slices[]
+	 * - **API ID Path**: destination.slices[]
 	 * - **Tab**: Main
 	 * - **Documentation**: https://prismic.io/docs/slices
 	 */
-	slices: prismic.SliceZone<BlogPostDocumentDataSlicesSlice>;
+	slices: prismic.SliceZone<DestinationDocumentDataSlicesSlice>;
 	
 	/**
-	 * Title field in *Blog Post*
+	 * Country name field in *Destination*
 	 *
 	 * - **Field Type**: Rich Text
 	 * - **Placeholder**: *None*
-	 * - **API ID Path**: blog_post.title
+	 * - **API ID Path**: destination.name
 	 * - **Tab**: Main
 	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
 	 */
-	title: prismic.RichTextField;
+	name: prismic.RichTextField;
 	
 	/**
-	 * Excerpt field in *Blog Post*
+	 * Flag emoji field in *Destination*
 	 *
 	 * - **Field Type**: Text
 	 * - **Placeholder**: *None*
-	 * - **API ID Path**: blog_post.excerpt
+	 * - **API ID Path**: destination.flag
 	 * - **Tab**: Main
 	 * - **Documentation**: https://prismic.io/docs/fields/text
 	 */
-	excerpt: prismic.KeyTextField;
+	flag: prismic.KeyTextField;
 	
 	/**
-	 * Pillar field in *Blog Post*
+	 * One-line summary field in *Destination*
 	 *
-	 * - **Field Type**: Content Relationship
+	 * - **Field Type**: Text
 	 * - **Placeholder**: *None*
-	 * - **API ID Path**: blog_post.pillar
+	 * - **API ID Path**: destination.summary
 	 * - **Tab**: Main
-	 * - **Documentation**: https://prismic.io/docs/fields/content-relationship
+	 * - **Documentation**: https://prismic.io/docs/fields/text
 	 */
-	pillar: ContentRelationshipFieldWithData<[{"fields":["name","emoji","theme"],"id":"pillar"}]>;
+	summary: prismic.KeyTextField;
 	
 	/**
-	 * Publication date field in *Blog Post*
-	 *
-	 * - **Field Type**: Date
-	 * - **Placeholder**: *None*
-	 * - **API ID Path**: blog_post.publication_date
-	 * - **Tab**: Main
-	 * - **Documentation**: https://prismic.io/docs/fields/date
-	 */
-	publication_date: prismic.DateField;
-	
-	/**
-	 * Reading time (minutes) field in *Blog Post*
+	 * Shoestring budget (EUR per day) field in *Destination*
 	 *
 	 * - **Field Type**: Number
 	 * - **Placeholder**: *None*
-	 * - **API ID Path**: blog_post.reading_time
+	 * - **API ID Path**: destination.budget_shoestring
 	 * - **Tab**: Main
 	 * - **Documentation**: https://prismic.io/docs/fields/number
 	 */
-	reading_time: prismic.NumberField;
+	budget_shoestring: prismic.NumberField;
 	
 	/**
-	 * Featured image (optional) field in *Blog Post*
+	 * Comfortable budget (EUR per day) field in *Destination*
 	 *
-	 * - **Field Type**: Image
+	 * - **Field Type**: Number
 	 * - **Placeholder**: *None*
-	 * - **API ID Path**: blog_post.featured_image
+	 * - **API ID Path**: destination.budget_comfortable
 	 * - **Tab**: Main
-	 * - **Documentation**: https://prismic.io/docs/fields/image
+	 * - **Documentation**: https://prismic.io/docs/fields/number
 	 */
-	featured_image: prismic.ImageField<never>;
+	budget_comfortable: prismic.NumberField;
 	
 	/**
-	 * Feature on homepage field in *Blog Post*
+	 * Safety level for solo travellers field in *Destination*
 	 *
-	 * - **Field Type**: Boolean
+	 * - **Field Type**: Select
 	 * - **Placeholder**: *None*
-	 * - **API ID Path**: blog_post.featured
+	 * - **Default Value**: safe
+	 * - **API ID Path**: destination.safety_level
 	 * - **Tab**: Main
-	 * - **Documentation**: https://prismic.io/docs/fields/boolean
+	 * - **Documentation**: https://prismic.io/docs/fields/select
 	 */
-	featured: prismic.BooleanField;/**
-	 * Meta Title field in *Blog Post*
+	safety_level: prismic.SelectField<"very-safe" | "safe" | "take-care", "filled">;
+	
+	/**
+	 * Ease of meeting people (1-5) field in *Destination*
+	 *
+	 * - **Field Type**: Number
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: destination.social_score
+	 * - **Tab**: Main
+	 * - **Documentation**: https://prismic.io/docs/fields/number
+	 */
+	social_score: prismic.NumberField;
+	
+	/**
+	 * Visa note field in *Destination*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: destination.visa_note
+	 * - **Tab**: Main
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	visa_note: prismic.KeyTextField;
+	
+	/**
+	 * Emergency number(s) field in *Destination*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: destination.emergency_number
+	 * - **Tab**: Main
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	emergency_number: prismic.KeyTextField;
+	
+	/**
+	 * Month by month field in *Destination*
+	 *
+	 * - **Field Type**: Group
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: destination.seasons[]
+	 * - **Tab**: Main
+	 * - **Documentation**: https://prismic.io/docs/fields/repeatable-group
+	 */
+	seasons: prismic.GroupField<Simplify<DestinationDocumentDataSeasonsItem>>;/**
+	 * Meta Title field in *Destination*
 	 *
 	 * - **Field Type**: Text
 	 * - **Placeholder**: A title of the page used for social media and search engines
-	 * - **API ID Path**: blog_post.meta_title
+	 * - **API ID Path**: destination.meta_title
 	 * - **Tab**: SEO & Metadata
 	 * - **Documentation**: https://prismic.io/docs/fields/text
 	 */
 	meta_title: prismic.KeyTextField;
 	
 	/**
-	 * Meta Description field in *Blog Post*
+	 * Meta Description field in *Destination*
 	 *
 	 * - **Field Type**: Text
 	 * - **Placeholder**: A brief summary of the page
-	 * - **API ID Path**: blog_post.meta_description
+	 * - **API ID Path**: destination.meta_description
 	 * - **Tab**: SEO & Metadata
 	 * - **Documentation**: https://prismic.io/docs/fields/text
 	 */
 	meta_description: prismic.KeyTextField;
 	
 	/**
-	 * Meta Image field in *Blog Post*
+	 * Meta Image field in *Destination*
 	 *
 	 * - **Field Type**: Image
 	 * - **Placeholder**: *None*
-	 * - **API ID Path**: blog_post.meta_image
+	 * - **API ID Path**: destination.meta_image
 	 * - **Tab**: SEO & Metadata
 	 * - **Documentation**: https://prismic.io/docs/fields/image
 	 */
@@ -173,17 +242,133 @@ interface BlogPostDocumentData {
 }
 
 /**
- * Blog Post document from Prismic
+ * Destination document from Prismic
  *
- * - **API ID**: `blog_post`
+ * - **API ID**: `destination`
  * - **Repeatable**: `true`
  * - **Documentation**: https://prismic.io/docs/content-modeling
  *
  * @typeParam Lang - Language API ID of the document.
  */
-export type BlogPostDocument<Lang extends string = string> = prismic.PrismicDocumentWithUID<Simplify<BlogPostDocumentData>, "blog_post", Lang>;
+export type DestinationDocument<Lang extends string = string> = prismic.PrismicDocumentWithUID<Simplify<DestinationDocumentData>, "destination", Lang>;
 
-type HomepageDocumentDataSlicesSlice = HeroSlice | TextBlockSlice | PullQuoteSlice | LeoSaysSlice | PostGridSlice | PillarGridSlice | BoldMovesSlice | CallToActionSlice | TryThisSlice
+type GuideDocumentDataSlicesSlice = TextBlockSlice | TipBoxSlice | SafetyChecklistSlice | BudgetBreakdownSlice | FaqSlice | HostelPicksSlice | DestinationGridSlice | CallToActionSlice
+
+/**
+ * Content for Guide documents
+ */
+interface GuideDocumentData {
+	/**
+	 * Slice Zone field in *Guide*
+	 *
+	 * - **Field Type**: Slice Zone
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: guide.slices[]
+	 * - **Tab**: Main
+	 * - **Documentation**: https://prismic.io/docs/slices
+	 */
+	slices: prismic.SliceZone<GuideDocumentDataSlicesSlice>;
+	
+	/**
+	 * Title field in *Guide*
+	 *
+	 * - **Field Type**: Rich Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: guide.title
+	 * - **Tab**: Main
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
+	 */
+	title: prismic.RichTextField;
+	
+	/**
+	 * Excerpt field in *Guide*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: guide.excerpt
+	 * - **Tab**: Main
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	excerpt: prismic.KeyTextField;
+	
+	/**
+	 * Emoji field in *Guide*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: guide.emoji
+	 * - **Tab**: Main
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	emoji: prismic.KeyTextField;
+	
+	/**
+	 * Topic field in *Guide*
+	 *
+	 * - **Field Type**: Select
+	 * - **Placeholder**: *None*
+	 * - **Default Value**: planning
+	 * - **API ID Path**: guide.topic
+	 * - **Tab**: Main
+	 * - **Documentation**: https://prismic.io/docs/fields/select
+	 */
+	topic: prismic.SelectField<"safety" | "money" | "friends" | "planning", "filled">;
+	
+	/**
+	 * Reading time (minutes) field in *Guide*
+	 *
+	 * - **Field Type**: Number
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: guide.reading_time
+	 * - **Tab**: Main
+	 * - **Documentation**: https://prismic.io/docs/fields/number
+	 */
+	reading_time: prismic.NumberField;/**
+	 * Meta Title field in *Guide*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: A title of the page used for social media and search engines
+	 * - **API ID Path**: guide.meta_title
+	 * - **Tab**: SEO & Metadata
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	meta_title: prismic.KeyTextField;
+	
+	/**
+	 * Meta Description field in *Guide*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: A brief summary of the page
+	 * - **API ID Path**: guide.meta_description
+	 * - **Tab**: SEO & Metadata
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	meta_description: prismic.KeyTextField;
+	
+	/**
+	 * Meta Image field in *Guide*
+	 *
+	 * - **Field Type**: Image
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: guide.meta_image
+	 * - **Tab**: SEO & Metadata
+	 * - **Documentation**: https://prismic.io/docs/fields/image
+	 */
+	meta_image: prismic.ImageField<never>;
+}
+
+/**
+ * Guide document from Prismic
+ *
+ * - **API ID**: `guide`
+ * - **Repeatable**: `true`
+ * - **Documentation**: https://prismic.io/docs/content-modeling
+ *
+ * @typeParam Lang - Language API ID of the document.
+ */
+export type GuideDocument<Lang extends string = string> = prismic.PrismicDocumentWithUID<Simplify<GuideDocumentData>, "guide", Lang>;
+
+type HomepageDocumentDataSlicesSlice = HeroSlice | TextBlockSlice | PullQuoteSlice | LeoSaysSlice | PostGridSlice | PillarGridSlice | BoldMovesSlice | CallToActionSlice | TryThisSlice | TripFinderSlice | DestinationGridSlice | GuideGridSlice | TipBoxSlice | FaqSlice | HostelPicksSlice
 
 /**
  * Content for Homepage documents
@@ -243,7 +428,134 @@ interface HomepageDocumentData {
  */
 export type HomepageDocument<Lang extends string = string> = prismic.PrismicDocumentWithoutUID<Simplify<HomepageDocumentData>, "homepage", Lang>;
 
-type PageDocumentDataSlicesSlice = HeroSlice | TextBlockSlice | PullQuoteSlice | LeoSaysSlice | PostGridSlice | PillarGridSlice | BoldMovesSlice | CallToActionSlice | TryThisSlice
+/**
+ * Content for Hostel documents
+ */
+interface HostelDocumentData {
+	/**
+	 * Hostel name field in *Hostel*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: hostel.name
+	 * - **Tab**: Main
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	name: prismic.KeyTextField;
+	
+	/**
+	 * Destination field in *Hostel*
+	 *
+	 * - **Field Type**: Content Relationship
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: hostel.destination
+	 * - **Tab**: Main
+	 * - **Documentation**: https://prismic.io/docs/fields/content-relationship
+	 */
+	destination: prismic.ContentRelationshipField<"destination">;
+	
+	/**
+	 * City or area field in *Hostel*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: hostel.city
+	 * - **Tab**: Main
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	city: prismic.KeyTextField;
+	
+	/**
+	 * Vibe field in *Hostel*
+	 *
+	 * - **Field Type**: Select
+	 * - **Placeholder**: *None*
+	 * - **Default Value**: social
+	 * - **API ID Path**: hostel.vibe
+	 * - **Tab**: Main
+	 * - **Documentation**: https://prismic.io/docs/fields/select
+	 */
+	vibe: prismic.SelectField<"social" | "party" | "chill", "filled">;
+	
+	/**
+	 * Has private rooms field in *Hostel*
+	 *
+	 * - **Field Type**: Boolean
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: hostel.private_rooms
+	 * - **Tab**: Main
+	 * - **Documentation**: https://prismic.io/docs/fields/boolean
+	 */
+	private_rooms: prismic.BooleanField;
+	
+	/**
+	 * Private room from (EUR per night) field in *Hostel*
+	 *
+	 * - **Field Type**: Number
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: hostel.private_from
+	 * - **Tab**: Main
+	 * - **Documentation**: https://prismic.io/docs/fields/number
+	 */
+	private_from: prismic.NumberField;
+	
+	/**
+	 * Why solo travellers like it field in *Hostel*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: hostel.description
+	 * - **Tab**: Main
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	description: prismic.KeyTextField;
+	
+	/**
+	 * Social highlights field in *Hostel*
+	 *
+	 * - **Field Type**: Rich Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: hostel.highlights
+	 * - **Tab**: Main
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
+	 */
+	highlights: prismic.RichTextField;
+	
+	/**
+	 * Booking link (e.g. Hostelworld) field in *Hostel*
+	 *
+	 * - **Field Type**: Link
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: hostel.booking_link
+	 * - **Tab**: Main
+	 * - **Documentation**: https://prismic.io/docs/fields/link
+	 */
+	booking_link: prismic.LinkField<string, string, unknown, prismic.FieldState, never>;
+	
+	/**
+	 * Hostel website field in *Hostel*
+	 *
+	 * - **Field Type**: Link
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: hostel.website
+	 * - **Tab**: Main
+	 * - **Documentation**: https://prismic.io/docs/fields/link
+	 */
+	website: prismic.LinkField<string, string, unknown, prismic.FieldState, never>;
+}
+
+/**
+ * Hostel document from Prismic
+ *
+ * - **API ID**: `hostel`
+ * - **Repeatable**: `true`
+ * - **Documentation**: https://prismic.io/docs/content-modeling
+ *
+ * @typeParam Lang - Language API ID of the document.
+ */
+export type HostelDocument<Lang extends string = string> = prismic.PrismicDocumentWithUID<Simplify<HostelDocumentData>, "hostel", Lang>;
+
+type PageDocumentDataSlicesSlice = HeroSlice | TextBlockSlice | PullQuoteSlice | LeoSaysSlice | PostGridSlice | PillarGridSlice | BoldMovesSlice | CallToActionSlice | TryThisSlice | TripFinderSlice | DestinationGridSlice | GuideGridSlice | TipBoxSlice | FaqSlice | SafetyChecklistSlice | BudgetBreakdownSlice | HostelPicksSlice
 
 /**
  * Content for Page documents
@@ -313,111 +625,6 @@ interface PageDocumentData {
  * @typeParam Lang - Language API ID of the document.
  */
 export type PageDocument<Lang extends string = string> = prismic.PrismicDocumentWithUID<Simplify<PageDocumentData>, "page", Lang>;
-
-type PillarDocumentDataSlicesSlice = TextBlockSlice | TryThisSlice | PullQuoteSlice | LeoSaysSlice | PostGridSlice | CallToActionSlice
-
-/**
- * Content for Pillar documents
- */
-interface PillarDocumentData {
-	/**
-	 * Slice Zone field in *Pillar*
-	 *
-	 * - **Field Type**: Slice Zone
-	 * - **Placeholder**: *None*
-	 * - **API ID Path**: pillar.slices[]
-	 * - **Tab**: Main
-	 * - **Documentation**: https://prismic.io/docs/slices
-	 */
-	slices: prismic.SliceZone<PillarDocumentDataSlicesSlice>;
-	
-	/**
-	 * Name field in *Pillar*
-	 *
-	 * - **Field Type**: Rich Text
-	 * - **Placeholder**: *None*
-	 * - **API ID Path**: pillar.name
-	 * - **Tab**: Main
-	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
-	 */
-	name: prismic.RichTextField;
-	
-	/**
-	 * Emoji field in *Pillar*
-	 *
-	 * - **Field Type**: Text
-	 * - **Placeholder**: *None*
-	 * - **API ID Path**: pillar.emoji
-	 * - **Tab**: Main
-	 * - **Documentation**: https://prismic.io/docs/fields/text
-	 */
-	emoji: prismic.KeyTextField;
-	
-	/**
-	 * Colour theme field in *Pillar*
-	 *
-	 * - **Field Type**: Select
-	 * - **Placeholder**: *None*
-	 * - **Default Value**: strong
-	 * - **API ID Path**: pillar.theme
-	 * - **Tab**: Main
-	 * - **Documentation**: https://prismic.io/docs/fields/select
-	 */
-	theme: prismic.SelectField<"strong" | "abundant" | "brave" | "rising" | "leo", "filled">;
-	
-	/**
-	 * Description field in *Pillar*
-	 *
-	 * - **Field Type**: Rich Text
-	 * - **Placeholder**: *None*
-	 * - **API ID Path**: pillar.description
-	 * - **Tab**: Main
-	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
-	 */
-	description: prismic.RichTextField;/**
-	 * Meta Title field in *Pillar*
-	 *
-	 * - **Field Type**: Text
-	 * - **Placeholder**: A title of the page used for social media and search engines
-	 * - **API ID Path**: pillar.meta_title
-	 * - **Tab**: SEO & Metadata
-	 * - **Documentation**: https://prismic.io/docs/fields/text
-	 */
-	meta_title: prismic.KeyTextField;
-	
-	/**
-	 * Meta Description field in *Pillar*
-	 *
-	 * - **Field Type**: Text
-	 * - **Placeholder**: A brief summary of the page
-	 * - **API ID Path**: pillar.meta_description
-	 * - **Tab**: SEO & Metadata
-	 * - **Documentation**: https://prismic.io/docs/fields/text
-	 */
-	meta_description: prismic.KeyTextField;
-	
-	/**
-	 * Meta Image field in *Pillar*
-	 *
-	 * - **Field Type**: Image
-	 * - **Placeholder**: *None*
-	 * - **API ID Path**: pillar.meta_image
-	 * - **Tab**: SEO & Metadata
-	 * - **Documentation**: https://prismic.io/docs/fields/image
-	 */
-	meta_image: prismic.ImageField<never>;
-}
-
-/**
- * Pillar document from Prismic
- *
- * - **API ID**: `pillar`
- * - **Repeatable**: `true`
- * - **Documentation**: https://prismic.io/docs/content-modeling
- *
- * @typeParam Lang - Language API ID of the document.
- */
-export type PillarDocument<Lang extends string = string> = prismic.PrismicDocumentWithUID<Simplify<PillarDocumentData>, "pillar", Lang>;
 
 /**
  * Item in *Settings → Navigation*
@@ -515,110 +722,100 @@ interface SettingsDocumentData {
  */
 export type SettingsDocument<Lang extends string = string> = prismic.PrismicDocumentWithoutUID<Simplify<SettingsDocumentData>, "settings", Lang>;
 
-export type AllDocumentTypes = BlogPostDocument | HomepageDocument | PageDocument | PillarDocument | SettingsDocument;
+export type AllDocumentTypes = DestinationDocument | GuideDocument | HomepageDocument | HostelDocument | PageDocument | SettingsDocument;
 
 /**
- * Item in *Bold Moves → Default → Primary → Moves*
+ * Item in *Budget Breakdown → Default → Primary → Rows*
  */
-export interface BoldMovesSliceDefaultPrimaryMovesItem {
+export interface BudgetBreakdownSliceDefaultPrimaryRowsItem {
 	/**
-	 * Move field in *Bold Moves → Default → Primary → Moves*
+	 * Item field in *Budget Breakdown → Default → Primary → Rows*
 	 *
 	 * - **Field Type**: Text
 	 * - **Placeholder**: *None*
-	 * - **API ID Path**: bold_moves.default.primary.moves[].move
+	 * - **API ID Path**: budget_breakdown.default.primary.rows[].item
 	 * - **Documentation**: https://prismic.io/docs/fields/text
 	 */
-	move: prismic.KeyTextField;
+	item: prismic.KeyTextField;
 	
 	/**
-	 * Status field in *Bold Moves → Default → Primary → Moves*
+	 * Shoestring (EUR per day) field in *Budget Breakdown → Default → Primary → Rows*
 	 *
-	 * - **Field Type**: Select
+	 * - **Field Type**: Number
 	 * - **Placeholder**: *None*
-	 * - **API ID Path**: bold_moves.default.primary.moves[].status
-	 * - **Documentation**: https://prismic.io/docs/fields/select
+	 * - **API ID Path**: budget_breakdown.default.primary.rows[].shoestring
+	 * - **Documentation**: https://prismic.io/docs/fields/number
 	 */
-	status: prismic.SelectField<"done" | "next">;
+	shoestring: prismic.NumberField;
 	
 	/**
-	 * When field in *Bold Moves → Default → Primary → Moves*
+	 * Comfortable (EUR per day) field in *Budget Breakdown → Default → Primary → Rows*
 	 *
-	 * - **Field Type**: Text
+	 * - **Field Type**: Number
 	 * - **Placeholder**: *None*
-	 * - **API ID Path**: bold_moves.default.primary.moves[].when
-	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 * - **API ID Path**: budget_breakdown.default.primary.rows[].comfortable
+	 * - **Documentation**: https://prismic.io/docs/fields/number
 	 */
-	when: prismic.KeyTextField;
-	
-	/**
-	 * Story field in *Bold Moves → Default → Primary → Moves*
-	 *
-	 * - **Field Type**: Rich Text
-	 * - **Placeholder**: *None*
-	 * - **API ID Path**: bold_moves.default.primary.moves[].story
-	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
-	 */
-	story: prismic.RichTextField;
+	comfortable: prismic.NumberField;
 }
 
 /**
- * Primary content in *Bold Moves → Default → Primary*
+ * Primary content in *Budget Breakdown → Default → Primary*
  */
-export interface BoldMovesSliceDefaultPrimary {
+export interface BudgetBreakdownSliceDefaultPrimary {
 	/**
-	 * Heading field in *Bold Moves → Default → Primary*
+	 * Heading field in *Budget Breakdown → Default → Primary*
 	 *
 	 * - **Field Type**: Rich Text
 	 * - **Placeholder**: *None*
-	 * - **API ID Path**: bold_moves.default.primary.heading
+	 * - **API ID Path**: budget_breakdown.default.primary.heading
 	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
 	 */
 	heading: prismic.RichTextField;
 	
 	/**
-	 * Intro field in *Bold Moves → Default → Primary*
+	 * Note field in *Budget Breakdown → Default → Primary*
 	 *
 	 * - **Field Type**: Rich Text
 	 * - **Placeholder**: *None*
-	 * - **API ID Path**: bold_moves.default.primary.intro
+	 * - **API ID Path**: budget_breakdown.default.primary.note
 	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
 	 */
-	intro: prismic.RichTextField;
+	note: prismic.RichTextField;
 	
 	/**
-	 * Moves field in *Bold Moves → Default → Primary*
+	 * Rows field in *Budget Breakdown → Default → Primary*
 	 *
 	 * - **Field Type**: Group
 	 * - **Placeholder**: *None*
-	 * - **API ID Path**: bold_moves.default.primary.moves[]
+	 * - **API ID Path**: budget_breakdown.default.primary.rows[]
 	 * - **Documentation**: https://prismic.io/docs/fields/repeatable-group
 	 */
-	moves: prismic.GroupField<Simplify<BoldMovesSliceDefaultPrimaryMovesItem>>;
+	rows: prismic.GroupField<Simplify<BudgetBreakdownSliceDefaultPrimaryRowsItem>>;
 }
 
 /**
- * Default variation for Bold Moves Slice
+ * Default variation for Budget Breakdown Slice
  *
  * - **API ID**: `default`
  * - **Description**: Default
  * - **Documentation**: https://prismic.io/docs/slices
  */
-export type BoldMovesSliceDefault = prismic.SharedSliceVariation<"default", Simplify<BoldMovesSliceDefaultPrimary>, never>;
+export type BudgetBreakdownSliceDefault = prismic.SharedSliceVariation<"default", Simplify<BudgetBreakdownSliceDefaultPrimary>, never>;
 
 /**
- * Slice variation for *Bold Moves*
+ * Slice variation for *Budget Breakdown*
  */
-type BoldMovesSliceVariation = BoldMovesSliceDefault
+type BudgetBreakdownSliceVariation = BudgetBreakdownSliceDefault
 
 /**
- * Bold Moves Shared Slice
+ * Budget Breakdown Shared Slice
  *
- * - **API ID**: `bold_moves`
+ * - **API ID**: `budget_breakdown`
  * - **Description**: *None*
  * - **Documentation**: https://prismic.io/docs/slices
  */
-export type BoldMovesSlice = prismic.SharedSlice<"bold_moves", BoldMovesSliceVariation>;
+export type BudgetBreakdownSlice = prismic.SharedSlice<"budget_breakdown", BudgetBreakdownSliceVariation>;
 
 /**
  * Primary content in *Call To Action → Default → Primary*
@@ -677,6 +874,175 @@ type CallToActionSliceVariation = CallToActionSliceDefault
  * - **Documentation**: https://prismic.io/docs/slices
  */
 export type CallToActionSlice = prismic.SharedSlice<"call_to_action", CallToActionSliceVariation>;
+
+/**
+ * Primary content in *Destination Grid → Default → Primary*
+ */
+export interface DestinationGridSliceDefaultPrimary {
+	/**
+	 * Heading field in *Destination Grid → Default → Primary*
+	 *
+	 * - **Field Type**: Rich Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: destination_grid.default.primary.heading
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
+	 */
+	heading: prismic.RichTextField;
+	
+	/**
+	 * Intro field in *Destination Grid → Default → Primary*
+	 *
+	 * - **Field Type**: Rich Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: destination_grid.default.primary.intro
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
+	 */
+	intro: prismic.RichTextField;
+}
+
+/**
+ * Default variation for Destination Grid Slice
+ *
+ * - **API ID**: `default`
+ * - **Description**: Default
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type DestinationGridSliceDefault = prismic.SharedSliceVariation<"default", Simplify<DestinationGridSliceDefaultPrimary>, never>;
+
+/**
+ * Slice variation for *Destination Grid*
+ */
+type DestinationGridSliceVariation = DestinationGridSliceDefault
+
+/**
+ * Destination Grid Shared Slice
+ *
+ * - **API ID**: `destination_grid`
+ * - **Description**: *None*
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type DestinationGridSlice = prismic.SharedSlice<"destination_grid", DestinationGridSliceVariation>;
+
+/**
+ * Item in *FAQ → Default → Primary → Questions*
+ */
+export interface FaqSliceDefaultPrimaryQuestionsItem {
+	/**
+	 * Question field in *FAQ → Default → Primary → Questions*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: faq.default.primary.questions[].question
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	question: prismic.KeyTextField;
+	
+	/**
+	 * Answer field in *FAQ → Default → Primary → Questions*
+	 *
+	 * - **Field Type**: Rich Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: faq.default.primary.questions[].answer
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
+	 */
+	answer: prismic.RichTextField;
+}
+
+/**
+ * Primary content in *FAQ → Default → Primary*
+ */
+export interface FaqSliceDefaultPrimary {
+	/**
+	 * Heading field in *FAQ → Default → Primary*
+	 *
+	 * - **Field Type**: Rich Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: faq.default.primary.heading
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
+	 */
+	heading: prismic.RichTextField;
+	
+	/**
+	 * Questions field in *FAQ → Default → Primary*
+	 *
+	 * - **Field Type**: Group
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: faq.default.primary.questions[]
+	 * - **Documentation**: https://prismic.io/docs/fields/repeatable-group
+	 */
+	questions: prismic.GroupField<Simplify<FaqSliceDefaultPrimaryQuestionsItem>>;
+}
+
+/**
+ * Default variation for FAQ Slice
+ *
+ * - **API ID**: `default`
+ * - **Description**: Default
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type FaqSliceDefault = prismic.SharedSliceVariation<"default", Simplify<FaqSliceDefaultPrimary>, never>;
+
+/**
+ * Slice variation for *FAQ*
+ */
+type FaqSliceVariation = FaqSliceDefault
+
+/**
+ * FAQ Shared Slice
+ *
+ * - **API ID**: `faq`
+ * - **Description**: *None*
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type FaqSlice = prismic.SharedSlice<"faq", FaqSliceVariation>;
+
+/**
+ * Primary content in *Guide Grid → Default → Primary*
+ */
+export interface GuideGridSliceDefaultPrimary {
+	/**
+	 * Heading field in *Guide Grid → Default → Primary*
+	 *
+	 * - **Field Type**: Rich Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: guide_grid.default.primary.heading
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
+	 */
+	heading: prismic.RichTextField;
+	
+	/**
+	 * Only this topic (optional) field in *Guide Grid → Default → Primary*
+	 *
+	 * - **Field Type**: Select
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: guide_grid.default.primary.topic
+	 * - **Documentation**: https://prismic.io/docs/fields/select
+	 */
+	topic: prismic.SelectField<"safety" | "money" | "friends" | "planning">;
+}
+
+/**
+ * Default variation for Guide Grid Slice
+ *
+ * - **API ID**: `default`
+ * - **Description**: Default
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type GuideGridSliceDefault = prismic.SharedSliceVariation<"default", Simplify<GuideGridSliceDefaultPrimary>, never>;
+
+/**
+ * Slice variation for *Guide Grid*
+ */
+type GuideGridSliceVariation = GuideGridSliceDefault
+
+/**
+ * Guide Grid Shared Slice
+ *
+ * - **API ID**: `guide_grid`
+ * - **Description**: *None*
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type GuideGridSlice = prismic.SharedSlice<"guide_grid", GuideGridSliceVariation>;
 
 /**
  * Primary content in *Hero → Default → Primary*
@@ -747,217 +1113,228 @@ type HeroSliceVariation = HeroSliceDefault
 export type HeroSlice = prismic.SharedSlice<"hero", HeroSliceVariation>;
 
 /**
- * Primary content in *Leo Says → Default → Primary*
+ * Primary content in *Hostel Picks → Default → Primary*
  */
-export interface LeoSaysSliceDefaultPrimary {
+export interface HostelPicksSliceDefaultPrimary {
 	/**
-	 * Leo's wisdom field in *Leo Says → Default → Primary*
+	 * Heading field in *Hostel Picks → Default → Primary*
 	 *
 	 * - **Field Type**: Rich Text
 	 * - **Placeholder**: *None*
-	 * - **API ID Path**: leo_says.default.primary.quote
-	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
-	 */
-	quote: prismic.RichTextField;
-	
-	/**
-	 * Leo's mood field in *Leo Says → Default → Primary*
-	 *
-	 * - **Field Type**: Select
-	 * - **Placeholder**: *None*
-	 * - **Default Value**: wise
-	 * - **API ID Path**: leo_says.default.primary.mood
-	 * - **Documentation**: https://prismic.io/docs/fields/select
-	 */
-	mood: prismic.SelectField<"sleepy" | "sassy" | "hungry" | "wise", "filled">;
-}
-
-/**
- * Default variation for Leo Says Slice
- *
- * - **API ID**: `default`
- * - **Description**: Default
- * - **Documentation**: https://prismic.io/docs/slices
- */
-export type LeoSaysSliceDefault = prismic.SharedSliceVariation<"default", Simplify<LeoSaysSliceDefaultPrimary>, never>;
-
-/**
- * Slice variation for *Leo Says*
- */
-type LeoSaysSliceVariation = LeoSaysSliceDefault
-
-/**
- * Leo Says Shared Slice
- *
- * - **API ID**: `leo_says`
- * - **Description**: *None*
- * - **Documentation**: https://prismic.io/docs/slices
- */
-export type LeoSaysSlice = prismic.SharedSlice<"leo_says", LeoSaysSliceVariation>;
-
-/**
- * Primary content in *Pillar Grid → Default → Primary*
- */
-export interface PillarGridSliceDefaultPrimary {
-	/**
-	 * Heading field in *Pillar Grid → Default → Primary*
-	 *
-	 * - **Field Type**: Rich Text
-	 * - **Placeholder**: *None*
-	 * - **API ID Path**: pillar_grid.default.primary.heading
+	 * - **API ID Path**: hostel_picks.default.primary.heading
 	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
 	 */
 	heading: prismic.RichTextField;
 	
 	/**
-	 * Intro field in *Pillar Grid → Default → Primary*
+	 * Intro field in *Hostel Picks → Default → Primary*
 	 *
 	 * - **Field Type**: Rich Text
 	 * - **Placeholder**: *None*
-	 * - **API ID Path**: pillar_grid.default.primary.intro
+	 * - **API ID Path**: hostel_picks.default.primary.intro
 	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
 	 */
 	intro: prismic.RichTextField;
+	
+	/**
+	 * Destination (leave empty on a destination page to use that page) field in *Hostel Picks → Default → Primary*
+	 *
+	 * - **Field Type**: Content Relationship
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: hostel_picks.default.primary.destination
+	 * - **Documentation**: https://prismic.io/docs/fields/content-relationship
+	 */
+	destination: prismic.ContentRelationshipField<"destination">;
 }
 
 /**
- * Default variation for Pillar Grid Slice
+ * Default variation for Hostel Picks Slice
  *
  * - **API ID**: `default`
  * - **Description**: Default
  * - **Documentation**: https://prismic.io/docs/slices
  */
-export type PillarGridSliceDefault = prismic.SharedSliceVariation<"default", Simplify<PillarGridSliceDefaultPrimary>, never>;
+export type HostelPicksSliceDefault = prismic.SharedSliceVariation<"default", Simplify<HostelPicksSliceDefaultPrimary>, never>;
 
 /**
- * Slice variation for *Pillar Grid*
+ * Slice variation for *Hostel Picks*
  */
-type PillarGridSliceVariation = PillarGridSliceDefault
+type HostelPicksSliceVariation = HostelPicksSliceDefault
 
 /**
- * Pillar Grid Shared Slice
+ * Hostel Picks Shared Slice
  *
- * - **API ID**: `pillar_grid`
+ * - **API ID**: `hostel_picks`
  * - **Description**: *None*
  * - **Documentation**: https://prismic.io/docs/slices
  */
-export type PillarGridSlice = prismic.SharedSlice<"pillar_grid", PillarGridSliceVariation>;
+export type HostelPicksSlice = prismic.SharedSlice<"hostel_picks", HostelPicksSliceVariation>;
 
 /**
- * Primary content in *Post Grid → Default → Primary*
+ * Item in *Route → Default → Primary → Stops*
  */
-export interface PostGridSliceDefaultPrimary {
+export interface RouteSliceDefaultPrimaryStopsItem {
 	/**
-	 * Heading field in *Post Grid → Default → Primary*
+	 * Place field in *Route → Default → Primary → Stops*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: route.default.primary.stops[].place
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	place: prismic.KeyTextField;
+	
+	/**
+	 * Days field in *Route → Default → Primary → Stops*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: route.default.primary.stops[].days
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	days: prismic.KeyTextField;
+	
+	/**
+	 * Highlight field in *Route → Default → Primary → Stops*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: route.default.primary.stops[].highlight
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	highlight: prismic.KeyTextField;
+}
+
+/**
+ * Primary content in *Route → Default → Primary*
+ */
+export interface RouteSliceDefaultPrimary {
+	/**
+	 * Heading field in *Route → Default → Primary*
 	 *
 	 * - **Field Type**: Rich Text
 	 * - **Placeholder**: *None*
-	 * - **API ID Path**: post_grid.default.primary.heading
+	 * - **API ID Path**: route.default.primary.heading
 	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
 	 */
 	heading: prismic.RichTextField;
 	
 	/**
-	 * Only show this pillar (optional) field in *Post Grid → Default → Primary*
-	 *
-	 * - **Field Type**: Content Relationship
-	 * - **Placeholder**: *None*
-	 * - **API ID Path**: post_grid.default.primary.pillar
-	 * - **Documentation**: https://prismic.io/docs/fields/content-relationship
-	 */
-	pillar: prismic.ContentRelationshipField<"pillar">;
-	
-	/**
-	 * Number of posts (default 6) field in *Post Grid → Default → Primary*
-	 *
-	 * - **Field Type**: Number
-	 * - **Placeholder**: *None*
-	 * - **API ID Path**: post_grid.default.primary.limit
-	 * - **Documentation**: https://prismic.io/docs/fields/number
-	 */
-	limit: prismic.NumberField;
-	
-	/**
-	 * Featured posts only field in *Post Grid → Default → Primary*
-	 *
-	 * - **Field Type**: Boolean
-	 * - **Placeholder**: *None*
-	 * - **API ID Path**: post_grid.default.primary.featured_only
-	 * - **Documentation**: https://prismic.io/docs/fields/boolean
-	 */
-	featured_only: prismic.BooleanField;
-}
-
-/**
- * Default variation for Post Grid Slice
- *
- * - **API ID**: `default`
- * - **Description**: Default
- * - **Documentation**: https://prismic.io/docs/slices
- */
-export type PostGridSliceDefault = prismic.SharedSliceVariation<"default", Simplify<PostGridSliceDefaultPrimary>, never>;
-
-/**
- * Slice variation for *Post Grid*
- */
-type PostGridSliceVariation = PostGridSliceDefault
-
-/**
- * Post Grid Shared Slice
- *
- * - **API ID**: `post_grid`
- * - **Description**: *None*
- * - **Documentation**: https://prismic.io/docs/slices
- */
-export type PostGridSlice = prismic.SharedSlice<"post_grid", PostGridSliceVariation>;
-
-/**
- * Primary content in *Pull Quote → Default → Primary*
- */
-export interface PullQuoteSliceDefaultPrimary {
-	/**
-	 * Quote field in *Pull Quote → Default → Primary*
+	 * Intro field in *Route → Default → Primary*
 	 *
 	 * - **Field Type**: Rich Text
 	 * - **Placeholder**: *None*
-	 * - **API ID Path**: pull_quote.default.primary.quote
+	 * - **API ID Path**: route.default.primary.intro
 	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
 	 */
-	quote: prismic.RichTextField;
+	intro: prismic.RichTextField;
 	
 	/**
-	 * Attribution field in *Pull Quote → Default → Primary*
+	 * Stops field in *Route → Default → Primary*
 	 *
-	 * - **Field Type**: Text
+	 * - **Field Type**: Group
 	 * - **Placeholder**: *None*
-	 * - **API ID Path**: pull_quote.default.primary.attribution
-	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 * - **API ID Path**: route.default.primary.stops[]
+	 * - **Documentation**: https://prismic.io/docs/fields/repeatable-group
 	 */
-	attribution: prismic.KeyTextField;
+	stops: prismic.GroupField<Simplify<RouteSliceDefaultPrimaryStopsItem>>;
 }
 
 /**
- * Default variation for Pull Quote Slice
+ * Default variation for Route Slice
  *
  * - **API ID**: `default`
  * - **Description**: Default
  * - **Documentation**: https://prismic.io/docs/slices
  */
-export type PullQuoteSliceDefault = prismic.SharedSliceVariation<"default", Simplify<PullQuoteSliceDefaultPrimary>, never>;
+export type RouteSliceDefault = prismic.SharedSliceVariation<"default", Simplify<RouteSliceDefaultPrimary>, never>;
 
 /**
- * Slice variation for *Pull Quote*
+ * Slice variation for *Route*
  */
-type PullQuoteSliceVariation = PullQuoteSliceDefault
+type RouteSliceVariation = RouteSliceDefault
 
 /**
- * Pull Quote Shared Slice
+ * Route Shared Slice
  *
- * - **API ID**: `pull_quote`
+ * - **API ID**: `route`
  * - **Description**: *None*
  * - **Documentation**: https://prismic.io/docs/slices
  */
-export type PullQuoteSlice = prismic.SharedSlice<"pull_quote", PullQuoteSliceVariation>;
+export type RouteSlice = prismic.SharedSlice<"route", RouteSliceVariation>;
+
+/**
+ * Item in *Safety Checklist → Default → Primary → Tips*
+ */
+export interface SafetyChecklistSliceDefaultPrimaryTipsItem {
+	/**
+	 * Tip field in *Safety Checklist → Default → Primary → Tips*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: safety_checklist.default.primary.tips[].tip
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	tip: prismic.KeyTextField;
+	
+	/**
+	 * Detail field in *Safety Checklist → Default → Primary → Tips*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: safety_checklist.default.primary.tips[].detail
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	detail: prismic.KeyTextField;
+}
+
+/**
+ * Primary content in *Safety Checklist → Default → Primary*
+ */
+export interface SafetyChecklistSliceDefaultPrimary {
+	/**
+	 * Heading field in *Safety Checklist → Default → Primary*
+	 *
+	 * - **Field Type**: Rich Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: safety_checklist.default.primary.heading
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
+	 */
+	heading: prismic.RichTextField;
+	
+	/**
+	 * Tips field in *Safety Checklist → Default → Primary*
+	 *
+	 * - **Field Type**: Group
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: safety_checklist.default.primary.tips[]
+	 * - **Documentation**: https://prismic.io/docs/fields/repeatable-group
+	 */
+	tips: prismic.GroupField<Simplify<SafetyChecklistSliceDefaultPrimaryTipsItem>>;
+}
+
+/**
+ * Default variation for Safety Checklist Slice
+ *
+ * - **API ID**: `default`
+ * - **Description**: Default
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type SafetyChecklistSliceDefault = prismic.SharedSliceVariation<"default", Simplify<SafetyChecklistSliceDefaultPrimary>, never>;
+
+/**
+ * Slice variation for *Safety Checklist*
+ */
+type SafetyChecklistSliceVariation = SafetyChecklistSliceDefault
+
+/**
+ * Safety Checklist Shared Slice
+ *
+ * - **API ID**: `safety_checklist`
+ * - **Description**: *None*
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type SafetyChecklistSlice = prismic.SharedSlice<"safety_checklist", SafetyChecklistSliceVariation>;
 
 /**
  * Primary content in *Text Block → Default → Primary*
@@ -998,52 +1375,111 @@ type TextBlockSliceVariation = TextBlockSliceDefault
 export type TextBlockSlice = prismic.SharedSlice<"text_block", TextBlockSliceVariation>;
 
 /**
- * Primary content in *Try This → Default → Primary*
+ * Primary content in *Tip Box → Default → Primary*
  */
-export interface TryThisSliceDefaultPrimary {
+export interface TipBoxSliceDefaultPrimary {
 	/**
-	 * Title field in *Try This → Default → Primary*
+	 * Title field in *Tip Box → Default → Primary*
 	 *
 	 * - **Field Type**: Text
 	 * - **Placeholder**: *None*
-	 * - **API ID Path**: try_this.default.primary.title
+	 * - **API ID Path**: tip_box.default.primary.title
 	 * - **Documentation**: https://prismic.io/docs/fields/text
 	 */
 	title: prismic.KeyTextField;
 	
 	/**
-	 * Action field in *Try This → Default → Primary*
+	 * Content field in *Tip Box → Default → Primary*
 	 *
 	 * - **Field Type**: Rich Text
 	 * - **Placeholder**: *None*
-	 * - **API ID Path**: try_this.default.primary.action
+	 * - **API ID Path**: tip_box.default.primary.content
 	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
 	 */
-	action: prismic.RichTextField;
+	content: prismic.RichTextField;
+	
+	/**
+	 * Style field in *Tip Box → Default → Primary*
+	 *
+	 * - **Field Type**: Select
+	 * - **Placeholder**: *None*
+	 * - **Default Value**: tip
+	 * - **API ID Path**: tip_box.default.primary.style
+	 * - **Documentation**: https://prismic.io/docs/fields/select
+	 */
+	style: prismic.SelectField<"tip" | "warning", "filled">;
 }
 
 /**
- * Default variation for Try This Slice
+ * Default variation for Tip Box Slice
  *
  * - **API ID**: `default`
  * - **Description**: Default
  * - **Documentation**: https://prismic.io/docs/slices
  */
-export type TryThisSliceDefault = prismic.SharedSliceVariation<"default", Simplify<TryThisSliceDefaultPrimary>, never>;
+export type TipBoxSliceDefault = prismic.SharedSliceVariation<"default", Simplify<TipBoxSliceDefaultPrimary>, never>;
 
 /**
- * Slice variation for *Try This*
+ * Slice variation for *Tip Box*
  */
-type TryThisSliceVariation = TryThisSliceDefault
+type TipBoxSliceVariation = TipBoxSliceDefault
 
 /**
- * Try This Shared Slice
+ * Tip Box Shared Slice
  *
- * - **API ID**: `try_this`
+ * - **API ID**: `tip_box`
  * - **Description**: *None*
  * - **Documentation**: https://prismic.io/docs/slices
  */
-export type TryThisSlice = prismic.SharedSlice<"try_this", TryThisSliceVariation>;
+export type TipBoxSlice = prismic.SharedSlice<"tip_box", TipBoxSliceVariation>;
+
+/**
+ * Primary content in *Trip Finder → Default → Primary*
+ */
+export interface TripFinderSliceDefaultPrimary {
+	/**
+	 * Heading field in *Trip Finder → Default → Primary*
+	 *
+	 * - **Field Type**: Rich Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: trip_finder.default.primary.heading
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
+	 */
+	heading: prismic.RichTextField;
+	
+	/**
+	 * Intro field in *Trip Finder → Default → Primary*
+	 *
+	 * - **Field Type**: Rich Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: trip_finder.default.primary.intro
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
+	 */
+	intro: prismic.RichTextField;
+}
+
+/**
+ * Default variation for Trip Finder Slice
+ *
+ * - **API ID**: `default`
+ * - **Description**: Default
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type TripFinderSliceDefault = prismic.SharedSliceVariation<"default", Simplify<TripFinderSliceDefaultPrimary>, never>;
+
+/**
+ * Slice variation for *Trip Finder*
+ */
+type TripFinderSliceVariation = TripFinderSliceDefault
+
+/**
+ * Trip Finder Shared Slice
+ *
+ * - **API ID**: `trip_finder`
+ * - **Description**: *None*
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type TripFinderSlice = prismic.SharedSlice<"trip_finder", TripFinderSliceVariation>;
 
 declare module "@prismicio/client" {
 	interface CreateClient {
@@ -1060,59 +1496,77 @@ declare module "@prismicio/client" {
 	
 	namespace Content {
 		export type {
-			BlogPostDocument,
-			BlogPostDocumentData,
-			BlogPostDocumentDataSlicesSlice,
+			DestinationDocument,
+			DestinationDocumentData,
+			DestinationDocumentDataSlicesSlice,
+			DestinationDocumentDataSeasonsItem,
+			GuideDocument,
+			GuideDocumentData,
+			GuideDocumentDataSlicesSlice,
 			HomepageDocument,
 			HomepageDocumentData,
 			HomepageDocumentDataSlicesSlice,
+			HostelDocument,
+			HostelDocumentData,
 			PageDocument,
 			PageDocumentData,
 			PageDocumentDataSlicesSlice,
-			PillarDocument,
-			PillarDocumentData,
-			PillarDocumentDataSlicesSlice,
 			SettingsDocument,
 			SettingsDocumentData,
 			SettingsDocumentDataNavigationItem,
 			AllDocumentTypes,
-			BoldMovesSlice,
-			BoldMovesSliceDefaultPrimaryMovesItem,
-			BoldMovesSliceDefaultPrimary,
-			BoldMovesSliceVariation,
-			BoldMovesSliceDefault,
+			BudgetBreakdownSlice,
+			BudgetBreakdownSliceDefaultPrimaryRowsItem,
+			BudgetBreakdownSliceDefaultPrimary,
+			BudgetBreakdownSliceVariation,
+			BudgetBreakdownSliceDefault,
 			CallToActionSlice,
 			CallToActionSliceDefaultPrimary,
 			CallToActionSliceVariation,
 			CallToActionSliceDefault,
+			DestinationGridSlice,
+			DestinationGridSliceDefaultPrimary,
+			DestinationGridSliceVariation,
+			DestinationGridSliceDefault,
+			FaqSlice,
+			FaqSliceDefaultPrimaryQuestionsItem,
+			FaqSliceDefaultPrimary,
+			FaqSliceVariation,
+			FaqSliceDefault,
+			GuideGridSlice,
+			GuideGridSliceDefaultPrimary,
+			GuideGridSliceVariation,
+			GuideGridSliceDefault,
 			HeroSlice,
 			HeroSliceDefaultPrimary,
 			HeroSliceVariation,
 			HeroSliceDefault,
-			LeoSaysSlice,
-			LeoSaysSliceDefaultPrimary,
-			LeoSaysSliceVariation,
-			LeoSaysSliceDefault,
-			PillarGridSlice,
-			PillarGridSliceDefaultPrimary,
-			PillarGridSliceVariation,
-			PillarGridSliceDefault,
-			PostGridSlice,
-			PostGridSliceDefaultPrimary,
-			PostGridSliceVariation,
-			PostGridSliceDefault,
-			PullQuoteSlice,
-			PullQuoteSliceDefaultPrimary,
-			PullQuoteSliceVariation,
-			PullQuoteSliceDefault,
+			HostelPicksSlice,
+			HostelPicksSliceDefaultPrimary,
+			HostelPicksSliceVariation,
+			HostelPicksSliceDefault,
+			RouteSlice,
+			RouteSliceDefaultPrimaryStopsItem,
+			RouteSliceDefaultPrimary,
+			RouteSliceVariation,
+			RouteSliceDefault,
+			SafetyChecklistSlice,
+			SafetyChecklistSliceDefaultPrimaryTipsItem,
+			SafetyChecklistSliceDefaultPrimary,
+			SafetyChecklistSliceVariation,
+			SafetyChecklistSliceDefault,
 			TextBlockSlice,
 			TextBlockSliceDefaultPrimary,
 			TextBlockSliceVariation,
 			TextBlockSliceDefault,
-			TryThisSlice,
-			TryThisSliceDefaultPrimary,
-			TryThisSliceVariation,
-			TryThisSliceDefault
+			TipBoxSlice,
+			TipBoxSliceDefaultPrimary,
+			TipBoxSliceVariation,
+			TipBoxSliceDefault,
+			TripFinderSlice,
+			TripFinderSliceDefaultPrimary,
+			TripFinderSliceVariation,
+			TripFinderSliceDefault
 		}
 	}
 }

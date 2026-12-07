@@ -1,6 +1,6 @@
 {
   "format": "page",
-  "id": "pillar",
+  "id": "guide",
   "json": {
     "Main": {
       "uid": {
@@ -15,16 +15,22 @@
             "text_block": {
               "type": "SharedSlice"
             },
-            "try_this": {
+            "tip_box": {
               "type": "SharedSlice"
             },
-            "pull_quote": {
+            "safety_checklist": {
               "type": "SharedSlice"
             },
-            "leo_says": {
+            "budget_breakdown": {
               "type": "SharedSlice"
             },
-            "post_grid": {
+            "faq": {
+              "type": "SharedSlice"
+            },
+            "hostel_picks": {
+              "type": "SharedSlice"
+            },
+            "destination_grid": {
               "type": "SharedSlice"
             },
             "call_to_action": {
@@ -35,12 +41,18 @@
         "fieldset": "Slice Zone",
         "type": "Slices"
       },
-      "name": {
+      "title": {
         "config": {
-          "label": "Name",
+          "label": "Title",
           "single": "heading1"
         },
         "type": "StructuredText"
+      },
+      "excerpt": {
+        "config": {
+          "label": "Excerpt"
+        },
+        "type": "Text"
       },
       "emoji": {
         "config": {
@@ -48,26 +60,24 @@
         },
         "type": "Text"
       },
-      "theme": {
+      "topic": {
         "config": {
-          "default_value": "strong",
-          "label": "Colour theme",
+          "default_value": "planning",
+          "label": "Topic",
           "options": [
-            "strong",
-            "abundant",
-            "brave",
-            "rising",
-            "leo"
+            "safety",
+            "money",
+            "friends",
+            "planning"
           ]
         },
         "type": "Select"
       },
-      "description": {
+      "reading_time": {
         "config": {
-          "label": "Description",
-          "multi": "paragraph,strong,em,hyperlink"
+          "label": "Reading time (minutes)"
         },
-        "type": "StructuredText"
+        "type": "Number"
       }
     },
     "SEO & Metadata": {
@@ -98,7 +108,7 @@
       }
     }
   },
-  "label": "Pillar",
+  "label": "Guide",
   "repeatable": true,
   "status": true
 }

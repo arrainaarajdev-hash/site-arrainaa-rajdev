@@ -1,0 +1,57 @@
+{
+  "id": "route",
+  "name": "Route",
+  "type": "SharedSlice",
+  "variations": [
+    {
+      "description": "Default",
+      "docURL": "",
+      "id": "default",
+      "imageUrl": "",
+      "name": "Default",
+      "primary": {
+        "heading": {
+          "config": {
+            "label": "Heading",
+            "single": "heading2"
+          },
+          "type": "StructuredText"
+        },
+        "intro": {
+          "config": {
+            "label": "Intro",
+            "multi": "paragraph,strong,em"
+          },
+          "type": "StructuredText"
+        },
+        "stops": {
+          "config": {
+            "fields": {
+              "place": {
+                "config": {
+                  "label": "Place"
+                },
+                "type": "Text"
+              },
+              "days": {
+                "config": {
+                  "label": "Days"
+                },
+                "type": "Text"
+              },
+              "highlight": {
+                "config": {
+                  "label": "Highlight"
+                },
+                "type": "Text"
+              }
+            },
+            "label": "Stops"
+          },
+          "type": "Group"
+        }
+      },
+      "version": ""
+    }
+  ]
+}

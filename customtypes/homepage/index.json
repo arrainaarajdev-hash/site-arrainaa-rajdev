@@ -32,6 +32,24 @@
             },
             "try_this": {
               "type": "SharedSlice"
+            },
+            "trip_finder": {
+              "type": "SharedSlice"
+            },
+            "destination_grid": {
+              "type": "SharedSlice"
+            },
+            "guide_grid": {
+              "type": "SharedSlice"
+            },
+            "tip_box": {
+              "type": "SharedSlice"
+            },
+            "faq": {
+              "type": "SharedSlice"
+            },
+            "hostel_picks": {
+              "type": "SharedSlice"
             }
           }
         },

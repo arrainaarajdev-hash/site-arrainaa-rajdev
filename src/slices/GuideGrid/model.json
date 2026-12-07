@@ -1,6 +1,6 @@
 {
-  "id": "pillar_grid",
-  "name": "Pillar Grid",
+  "id": "guide_grid",
+  "name": "Guide Grid",
   "type": "SharedSlice",
   "variations": [
     {
@@ -17,12 +17,17 @@
           },
           "type": "StructuredText"
         },
-        "intro": {
+        "topic": {
           "config": {
-            "label": "Intro",
-            "multi": "paragraph,strong,em"
+            "label": "Only this topic (optional)",
+            "options": [
+              "safety",
+              "money",
+              "friends",
+              "planning"
+            ]
           },
-          "type": "StructuredText"
+          "type": "Select"
         }
       },
       "version": ""

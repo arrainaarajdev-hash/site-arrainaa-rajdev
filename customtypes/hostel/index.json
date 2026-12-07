@@ -1,0 +1,92 @@
+{
+  "format": "custom",
+  "id": "hostel",
+  "json": {
+    "Main": {
+      "uid": {
+        "config": {
+          "label": "UID"
+        },
+        "type": "UID"
+      },
+      "name": {
+        "config": {
+          "label": "Hostel name"
+        },
+        "type": "Text"
+      },
+      "destination": {
+        "config": {
+          "customtypes": [
+            "destination"
+          ],
+          "label": "Destination",
+          "select": "document"
+        },
+        "type": "Link"
+      },
+      "city": {
+        "config": {
+          "label": "City or area"
+        },
+        "type": "Text"
+      },
+      "vibe": {
+        "config": {
+          "default_value": "social",
+          "label": "Vibe",
+          "options": [
+            "social",
+            "party",
+            "chill"
+          ]
+        },
+        "type": "Select"
+      },
+      "private_rooms": {
+        "config": {
+          "label": "Has private rooms"
+        },
+        "type": "Boolean"
+      },
+      "private_from": {
+        "config": {
+          "label": "Private room from (EUR per night)"
+        },
+        "type": "Number"
+      },
+      "description": {
+        "config": {
+          "label": "Why solo travellers like it"
+        },
+        "type": "Text"
+      },
+      "highlights": {
+        "config": {
+          "label": "Social highlights",
+          "multi": "list-item,strong"
+        },
+        "type": "StructuredText"
+      },
+      "booking_link": {
+        "config": {
+          "allowTargetBlank": true,
+          "allowText": true,
+          "label": "Booking link (e.g. Hostelworld)"
+        },
+        "type": "Link"
+      },
+      "website": {
+        "config": {
+          "allowTargetBlank": true,
+          "allowText": true,
+          "label": "Hostel website"
+        },
+        "type": "Link"
+      }
+    }
+  },
+  "label": "Hostel",
+  "repeatable": true,
+  "status": true
+}

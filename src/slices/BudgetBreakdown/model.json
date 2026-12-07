@@ -1,6 +1,6 @@
 {
-  "id": "bold_moves",
-  "name": "Bold Moves",
+  "id": "budget_breakdown",
+  "name": "Budget Breakdown",
   "type": "SharedSlice",
   "variations": [
     {
@@ -17,47 +17,36 @@
           },
           "type": "StructuredText"
         },
-        "intro": {
+        "note": {
           "config": {
-            "label": "Intro",
-            "multi": "paragraph,strong,em"
+            "label": "Note",
+            "multi": "paragraph,strong,em,hyperlink"
           },
           "type": "StructuredText"
         },
-        "moves": {
+        "rows": {
           "config": {
             "fields": {
-              "move": {
+              "item": {
                 "config": {
-                  "label": "Move"
+                  "label": "Item"
                 },
                 "type": "Text"
               },
-              "status": {
+              "shoestring": {
                 "config": {
-                  "label": "Status",
-                  "options": [
-                    "done",
-                    "next"
-                  ]
+                  "label": "Shoestring (EUR per day)"
                 },
-                "type": "Select"
+                "type": "Number"
               },
-              "when": {
+              "comfortable": {
                 "config": {
-                  "label": "When"
+                  "label": "Comfortable (EUR per day)"
                 },
-                "type": "Text"
-              },
-              "story": {
-                "config": {
-                  "label": "Story",
-                  "multi": "paragraph,strong,em,hyperlink"
-                },
-                "type": "StructuredText"
+                "type": "Number"
               }
             },
-            "label": "Moves"
+            "label": "Rows"
           },
           "type": "Group"
         }

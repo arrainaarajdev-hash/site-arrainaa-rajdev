@@ -1,6 +1,6 @@
 {
-  "id": "post_grid",
-  "name": "Post Grid",
+  "id": "hostel_picks",
+  "name": "Hostel Picks",
   "type": "SharedSlice",
   "variations": [
     {
@@ -17,27 +17,22 @@
           },
           "type": "StructuredText"
         },
-        "pillar": {
+        "intro": {
+          "config": {
+            "label": "Intro",
+            "multi": "paragraph,strong,em,hyperlink"
+          },
+          "type": "StructuredText"
+        },
+        "destination": {
           "config": {
             "customtypes": [
-              "pillar"
+              "destination"
             ],
-            "label": "Only show this pillar (optional)",
+            "label": "Destination (leave empty on a destination page to use that page)",
             "select": "document"
           },
           "type": "Link"
-        },
-        "limit": {
-          "config": {
-            "label": "Number of posts (default 6)"
-          },
-          "type": "Number"
-        },
-        "featured_only": {
-          "config": {
-            "label": "Featured posts only"
-          },
-          "type": "Boolean"
         }
       },
       "version": ""
