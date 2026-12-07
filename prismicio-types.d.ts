@@ -626,111 +626,6 @@ interface PageDocumentData {
  */
 export type PageDocument<Lang extends string = string> = prismic.PrismicDocumentWithUID<Simplify<PageDocumentData>, "page", Lang>;
 
-type PillarDocumentDataSlicesSlice = TextBlockSlice | CallToActionSlice
-
-/**
- * Content for Pillar documents
- */
-interface PillarDocumentData {
-	/**
-	 * Slice Zone field in *Pillar*
-	 *
-	 * - **Field Type**: Slice Zone
-	 * - **Placeholder**: *None*
-	 * - **API ID Path**: pillar.slices[]
-	 * - **Tab**: Main
-	 * - **Documentation**: https://prismic.io/docs/slices
-	 */
-	slices: prismic.SliceZone<PillarDocumentDataSlicesSlice>;
-	
-	/**
-	 * Name field in *Pillar*
-	 *
-	 * - **Field Type**: Rich Text
-	 * - **Placeholder**: *None*
-	 * - **API ID Path**: pillar.name
-	 * - **Tab**: Main
-	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
-	 */
-	name: prismic.RichTextField;
-	
-	/**
-	 * Emoji field in *Pillar*
-	 *
-	 * - **Field Type**: Text
-	 * - **Placeholder**: *None*
-	 * - **API ID Path**: pillar.emoji
-	 * - **Tab**: Main
-	 * - **Documentation**: https://prismic.io/docs/fields/text
-	 */
-	emoji: prismic.KeyTextField;
-	
-	/**
-	 * Colour theme field in *Pillar*
-	 *
-	 * - **Field Type**: Select
-	 * - **Placeholder**: *None*
-	 * - **Default Value**: strong
-	 * - **API ID Path**: pillar.theme
-	 * - **Tab**: Main
-	 * - **Documentation**: https://prismic.io/docs/fields/select
-	 */
-	theme: prismic.SelectField<"strong" | "abundant" | "brave" | "rising" | "leo", "filled">;
-	
-	/**
-	 * Description field in *Pillar*
-	 *
-	 * - **Field Type**: Rich Text
-	 * - **Placeholder**: *None*
-	 * - **API ID Path**: pillar.description
-	 * - **Tab**: Main
-	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
-	 */
-	description: prismic.RichTextField;/**
-	 * Meta Title field in *Pillar*
-	 *
-	 * - **Field Type**: Text
-	 * - **Placeholder**: A title of the page used for social media and search engines
-	 * - **API ID Path**: pillar.meta_title
-	 * - **Tab**: SEO & Metadata
-	 * - **Documentation**: https://prismic.io/docs/fields/text
-	 */
-	meta_title: prismic.KeyTextField;
-	
-	/**
-	 * Meta Description field in *Pillar*
-	 *
-	 * - **Field Type**: Text
-	 * - **Placeholder**: A brief summary of the page
-	 * - **API ID Path**: pillar.meta_description
-	 * - **Tab**: SEO & Metadata
-	 * - **Documentation**: https://prismic.io/docs/fields/text
-	 */
-	meta_description: prismic.KeyTextField;
-	
-	/**
-	 * Meta Image field in *Pillar*
-	 *
-	 * - **Field Type**: Image
-	 * - **Placeholder**: *None*
-	 * - **API ID Path**: pillar.meta_image
-	 * - **Tab**: SEO & Metadata
-	 * - **Documentation**: https://prismic.io/docs/fields/image
-	 */
-	meta_image: prismic.ImageField<never>;
-}
-
-/**
- * Pillar document from Prismic
- *
- * - **API ID**: `pillar`
- * - **Repeatable**: `true`
- * - **Documentation**: https://prismic.io/docs/content-modeling
- *
- * @typeParam Lang - Language API ID of the document.
- */
-export type PillarDocument<Lang extends string = string> = prismic.PrismicDocumentWithUID<Simplify<PillarDocumentData>, "pillar", Lang>;
-
 /**
  * Item in *Settings → Navigation*
  */
@@ -827,7 +722,7 @@ interface SettingsDocumentData {
  */
 export type SettingsDocument<Lang extends string = string> = prismic.PrismicDocumentWithoutUID<Simplify<SettingsDocumentData>, "settings", Lang>;
 
-export type AllDocumentTypes = DestinationDocument | GuideDocument | HomepageDocument | HostelDocument | PageDocument | PillarDocument | SettingsDocument;
+export type AllDocumentTypes = DestinationDocument | GuideDocument | HomepageDocument | HostelDocument | PageDocument | SettingsDocument;
 
 /**
  * Item in *Budget Breakdown → Default → Primary → Rows*
@@ -1616,9 +1511,6 @@ declare module "@prismicio/client" {
 			PageDocument,
 			PageDocumentData,
 			PageDocumentDataSlicesSlice,
-			PillarDocument,
-			PillarDocumentData,
-			PillarDocumentDataSlicesSlice,
 			SettingsDocument,
 			SettingsDocumentData,
 			SettingsDocumentDataNavigationItem,
