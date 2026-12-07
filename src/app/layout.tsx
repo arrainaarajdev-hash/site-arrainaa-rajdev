@@ -8,13 +8,13 @@ import "./globals.css";
 
 export async function generateMetadata(): Promise<Metadata> {
   const settings = await getSettings();
-  const title = settings?.data.site_title || "Delusionally Optimistic";
+  const title = settings?.data.site_title || "The Solo Compass";
 
   return {
     title: { default: title, template: `%s · ${title}` },
     description:
       settings?.data.tagline ||
-      "A field guide to living boldly: strong body, big mindset, brave adventures.",
+      "Plan your solo trip with confidence: where and when to go, what it costs, how to stay safe and how to meet people.",
   };
 }
 

@@ -3,7 +3,7 @@ import { PrismicNextLink } from "@prismicio/next";
 import type { Content } from "@prismicio/client";
 
 export function Header({ settings }: { settings: Content.SettingsDocument | null }) {
-  const title = settings?.data.site_title || "Delusionally Optimistic";
+  const title = settings?.data.site_title || "The Solo Compass";
   const nav = settings?.data.navigation ?? [];
 
   return (

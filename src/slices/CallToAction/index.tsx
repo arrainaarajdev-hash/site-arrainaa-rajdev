@@ -13,7 +13,7 @@ const CallToAction: FC<CallToActionProps> = ({ slice }) => {
       data-slice-variation={slice.variation}
       className="mx-auto mt-20 max-w-6xl px-4 md:px-6"
     >
-      <div className="rounded-[2rem] border-2 border-ink bg-violet px-6 py-12 text-center text-white shadow-[8px_8px_0_0_var(--ink)] md:px-12 md:py-16">
+      <div className="rounded-[2rem] border-2 border-ink bg-navy px-6 py-12 text-center text-white shadow-[8px_8px_0_0_var(--color-coral)] md:px-12 md:py-16">
         <div className="mx-auto max-w-2xl">
           {isFilled.richText(slice.primary.heading) && (
             <RichText field={slice.primary.heading} />

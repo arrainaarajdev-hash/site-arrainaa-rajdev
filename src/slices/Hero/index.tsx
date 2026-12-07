@@ -13,11 +13,11 @@ const Hero: FC<HeroProps> = ({ slice }) => {
       data-slice-variation={slice.variation}
       className="relative overflow-hidden border-b-2 border-ink"
     >
-      {/* Decorative colour blobs, one per pillar */}
+      {/* Decorative colour blobs */}
       <div aria-hidden className="pointer-events-none absolute inset-0">
-        <div className="absolute -top-24 -right-20 h-72 w-72 rounded-full bg-sun/60 blur-3xl" />
-        <div className="absolute top-40 -left-24 h-64 w-64 rounded-full bg-pink/40 blur-3xl" />
-        <div className="absolute -bottom-24 right-1/3 h-64 w-64 rounded-full bg-teal/30 blur-3xl" />
+        <div className="absolute -top-24 -right-20 h-72 w-72 rounded-full bg-sun/50 blur-3xl" />
+        <div className="absolute top-40 -left-24 h-64 w-64 rounded-full bg-coral/25 blur-3xl" />
+        <div className="absolute -bottom-24 right-1/3 h-64 w-64 rounded-full bg-sky blur-3xl" />
       </div>
 
       <div className="relative mx-auto max-w-6xl px-4 py-20 md:px-6 md:py-32">
