@@ -36,7 +36,7 @@ export function ConverterClient({ rates, defaultLocal, examples }: Props) {
       <select
         value={value}
         onChange={(e) => onChange(e.target.value as CurrencyCode)}
-        className="w-full rounded-xl border-2 border-ink bg-cream px-3 py-3 text-lg font-semibold"
+        className="w-full rounded-xl border-2 border-ink bg-cream px-3 py-3.5 text-base font-semibold"
       >
         {codes.map((c) => (
           <option key={c} value={c}>
@@ -49,7 +49,7 @@ export function ConverterClient({ rates, defaultLocal, examples }: Props) {
 
   return (
     <div className="rounded-[2rem] border-2 border-ink bg-white p-5 shadow-[8px_8px_0_0_var(--ink)] md:p-8">
-      <div className="grid items-end gap-4 md:grid-cols-[1fr_1.4fr_auto_1.4fr]">
+      <div className="grid items-end gap-4 md:grid-cols-[0.8fr_1.5fr_auto_1.5fr]">
         <label className="block">
           <span className="mb-2 block text-sm font-bold tracking-wide uppercase">Amount</span>
           <input
@@ -92,7 +92,7 @@ export function ConverterClient({ rates, defaultLocal, examples }: Props) {
           <p className="mb-3 text-sm font-bold tracking-wide uppercase">
             What things cost in {CURRENCIES[local].name}
           </p>
-          <ul className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+          <ul className="grid gap-2 sm:grid-cols-2">
             {examples.map((ex, i) => (
               <li key={i} className="flex items-baseline justify-between gap-3 rounded-xl border-2 border-ink/10 px-4 py-2.5">
                 <span className="text-ink/80">{ex.label}</span>
