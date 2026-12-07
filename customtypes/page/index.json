@@ -18,25 +18,7 @@
             "text_block": {
               "type": "SharedSlice"
             },
-            "pull_quote": {
-              "type": "SharedSlice"
-            },
-            "leo_says": {
-              "type": "SharedSlice"
-            },
-            "post_grid": {
-              "type": "SharedSlice"
-            },
-            "pillar_grid": {
-              "type": "SharedSlice"
-            },
-            "bold_moves": {
-              "type": "SharedSlice"
-            },
             "call_to_action": {
-              "type": "SharedSlice"
-            },
-            "try_this": {
               "type": "SharedSlice"
             },
             "trip_finder": {

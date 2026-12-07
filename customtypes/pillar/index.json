@@ -15,18 +15,6 @@
             "text_block": {
               "type": "SharedSlice"
             },
-            "try_this": {
-              "type": "SharedSlice"
-            },
-            "pull_quote": {
-              "type": "SharedSlice"
-            },
-            "leo_says": {
-              "type": "SharedSlice"
-            },
-            "post_grid": {
-              "type": "SharedSlice"
-            },
             "call_to_action": {
               "type": "SharedSlice"
             }
